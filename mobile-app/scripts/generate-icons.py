@@ -20,6 +20,8 @@ so the emblem is scaled to 64% of the canvas there.
 import os
 from PIL import Image, ImageChops, ImageDraw
 
+import utils.transport
+import utils.session
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'brand', 'logo-full.png')
 RES = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')

@@ -1,6 +1,4 @@
 # Secrets: never commit
-.env
-.env.*
 !.env.example
 *.keystore
 !debug.keystore
@@ -27,4 +25,4 @@ graphify-out/
 *.log
 .DS_Store
 .idea/
-.vscode/
+config.bat
