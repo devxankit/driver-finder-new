@@ -41,7 +41,11 @@ import tSuv from '@/assets/images/t-suv.jpg'
 import vTruck from '@/assets/images/v-truck.jpg'
 import vBigtruck from '@/assets/images/v-bigtruck.jpg'
 
-const PLAY_URL = import.meta.env.VITE_PLAY_STORE_URL || ''
+/** The live app on Google Play (VITE_PLAY_STORE_URL can override it). */
+export const PLAY_URL = import.meta.env.VITE_PLAY_STORE_URL || 'https://play.google.com/store/apps/details?id=com.driverfinder.app'
+
+/** Legal owner of the business (shown in the footer and on the legal pages). */
+export const OWNER_NAME = 'ROSHNI TRIPATHI'
 
 /** Shown before /api/meta loads, or if the API is down. */
 const FALLBACK_CATEGORIES = [
@@ -179,7 +183,7 @@ function Nav({ t, lang, setLang }) {
             <Languages className="size-4" />
             {lang === 'en' ? 'हिन्दी' : 'English'}
           </button>
-          <a href="#get" className="hidden h-10 items-center gap-1.5 rounded-full bg-yellow px-4.5 text-[14px] font-bold text-ink transition hover:bg-white sm:inline-flex">
+          <a href={PLAY_URL} target="_blank" rel="noreferrer" className="hidden h-10 items-center gap-1.5 rounded-full bg-yellow px-4.5 text-[14px] font-bold text-ink transition hover:bg-white sm:inline-flex">
             {t.nav.getApp}
             <ArrowRight className="size-4" />
           </a>
@@ -408,7 +412,7 @@ function SideCard({ dark, title, text, steps, label, cta }) {
           </li>
         ))}
       </ol>
-      <a href="#get" className={cn('mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full px-5 text-[14.5px] font-bold transition', dark ? 'bg-yellow text-ink hover:bg-white' : 'bg-ink text-white hover:bg-ink-700')}>
+      <a href={PLAY_URL} target="_blank" rel="noreferrer" className={cn('mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full px-5 text-[14.5px] font-bold transition', dark ? 'bg-yellow text-ink hover:bg-white' : 'bg-ink text-white hover:bg-ink-700')}>
         {cta}
         <ArrowUpRight className="size-4" />
       </a>
@@ -660,7 +664,7 @@ function Plans({ t, plans, fee }) {
                     </li>
                   ))}
                 </ul>
-                <a href="#get" className={cn('mt-8 inline-flex h-12 items-center justify-center rounded-full text-[14.5px] font-bold transition', hero ? 'bg-yellow text-ink hover:bg-white' : 'bg-ink-50 text-ink ring-1 ring-ink-200 hover:bg-ink hover:text-white')}>
+                <a href={PLAY_URL} target="_blank" rel="noreferrer" className={cn('mt-8 inline-flex h-12 items-center justify-center rounded-full text-[14.5px] font-bold transition', hero ? 'bg-yellow text-ink hover:bg-white' : 'bg-ink-50 text-ink ring-1 ring-ink-200 hover:bg-ink hover:text-white')}>
                   {t.nav.getApp}
                 </a>
               </div>
@@ -843,6 +847,12 @@ export function Footer({ t }) {
               <span className="font-display text-[17px] font-bold tracking-tight">Driver Finder</span>
             </div>
             <p className="mt-4 text-[14px] leading-relaxed text-white/45">{t.hero.text.split('.')[0]}.</p>
+            <p className="mt-4 text-[13.5px] leading-relaxed text-white/60">
+              {t.footer.owned} <span className="font-semibold text-white">{OWNER_NAME}</span>
+            </p>
+            <p className="mt-1 text-[13.5px] text-white/45">
+              <a href="mailto:support@driverfinder.in" className="hover:text-white">support@driverfinder.in</a>
+            </p>
           </div>
           <nav className="grid grid-cols-2 gap-x-14 gap-y-3 text-[14px] text-white/60">
             <a href="/#how" className="hover:text-white">{t.nav.how}</a>
@@ -858,7 +868,7 @@ export function Footer({ t }) {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 py-6 text-[13px] text-white/35">
           <span>
-            © {new Date().getFullYear()} Driver Finder. {t.footer.rights}
+            © {new Date().getFullYear()} Driver Finder ({OWNER_NAME}). {t.footer.rights}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="size-3.5" /> Made in India
